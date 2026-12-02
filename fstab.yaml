@@ -1,5 +1,5 @@
 mountpoints:
   /:
-    url: "https://author-p99952-e1559416.adobeaemcloud.com/bin/franklin.delivery/ankita-jindal-adb09/ue-batch2-ankita-jinda/main"
+    url: "https://author-p99952-e1559416.adobeaemcloud.com/bin/franklin.delivery/ankita-jindal-adb09/ue-batch2-ankita-jindal/main"
     type: "markup"
     suffix: ".html"
