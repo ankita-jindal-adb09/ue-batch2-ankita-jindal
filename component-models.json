@@ -152,17 +152,10 @@
         "multi": false
       },
       {
-        "component": "text",
-        "valueType": "string",
-        "name": "imageAlt",
-        "label": "Image Alt",
-        "value": ""
-      },
-      {
         "component": "richtext",
         "name": "text",
         "value": "",
-        "label": "Title, Description and Link",
+        "label": "Text",
         "valueType": "string"
       }
     ]
@@ -183,22 +176,6 @@
         "name": "rows",
         "value": "",
         "label": "Rows"
-      },
-      {
-        "component": "select",
-        "name": "classes",
-        "label": "Image Position",
-        "value": "",
-        "options": [
-          {
-            "name": "Image left",
-            "value": ""
-          },
-          {
-            "name": "Image right",
-            "value": "image-right"
-          }
-        ]
       }
     ]
   },
@@ -219,76 +196,46 @@
         "component": "reference",
         "valueType": "string",
         "name": "image",
-        "label": "Background Image",
+        "label": "Image",
         "multi": false
       },
       {
         "component": "text",
         "valueType": "string",
         "name": "imageAlt",
-        "label": "Background Image Alt",
+        "label": "Alt",
         "value": ""
       },
       {
         "component": "text",
         "valueType": "string",
         "name": "eyebrow",
-        "label": "Eyebrow",
-        "value": ""
+        "label": "Eyebrow"
       },
       {
         "component": "text",
-        "valueType": "string",
-        "name": "description",
-        "label": "Description",
-        "value": ""
-      },
-      {
-        "component": "richtext",
         "name": "text",
         "value": "",
-        "label": "Heading and Supporting Copy",
+        "label": "Text",
         "valueType": "string"
       },
       {
-        "component": "aem-content",
-        "name": "primaryCta",
-        "label": "Primary CTA Link"
+        "component": "richtext",
+        "valueType": "string",
+        "name": "description",
+        "label": "Description"
       },
       {
         "component": "text",
         "valueType": "string",
-        "name": "primaryCta_text",
-        "label": "Primary CTA Text",
-        "value": ""
-      },
-      {
-        "component": "aem-content",
-        "name": "secondaryCta",
-        "label": "Secondary CTA Link"
+        "name": "primaryCtaLabel",
+        "label": "Primary CTA Label"
       },
       {
         "component": "text",
         "valueType": "string",
-        "name": "secondaryCta_text",
-        "label": "Secondary CTA Text",
-        "value": ""
-      },
-      {
-        "component": "select",
-        "name": "classes",
-        "label": "Content Alignment",
-        "value": "",
-        "options": [
-          {
-            "name": "Left",
-            "value": ""
-          },
-          {
-            "name": "Centered",
-            "value": "align-center"
-          }
-        ]
+        "name": "secondaryCtaLabel",
+        "label": "Secondary CTA Label"
       }
     ]
   }
