@@ -33,6 +33,22 @@
           "name": "rows",
           "value": "",
           "label": "Rows"
+        },
+        {
+          "component": "select",
+          "name": "classes",
+          "label": "Image Position",
+          "value": "",
+          "options": [
+            {
+              "name": "Image left",
+              "value": ""
+            },
+            {
+              "name": "Image right",
+              "value": "image-right"
+            }
+          ]
         }
       ]
     }

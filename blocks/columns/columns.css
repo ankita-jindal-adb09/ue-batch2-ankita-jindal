@@ -1,6 +1,7 @@
 .columns > div {
   display: flex;
   flex-direction: column;
+  gap: 24px;
 }
 
 .columns img {
@@ -17,17 +18,29 @@
 
 .columns > div > .columns-img-col img {
   display: block;
+  border-radius: 12px;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+}
+
+.columns h2,
+.columns h3 {
+  color: var(--forest-green);
 }
 
 @media (width >= 900px) {
   .columns > div {
     align-items: center;
     flex-direction: unset;
-    gap: 24px;
+    gap: 64px;
   }
 
   .columns > div > div {
     flex: 1;
     order: unset;
+  }
+
+  .columns.image-right > div {
+    flex-direction: row-reverse;
   }
 }

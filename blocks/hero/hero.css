@@ -5,33 +5,111 @@
 
 .hero {
   position: relative;
-  padding: 40px 24px;
-  min-height: 300px;
-}
-
-.hero h1 {
-  max-width: 1200px;
-  margin-left: auto;
-  margin-right: auto;
+  display: flex;
+  align-items: flex-end;
+  min-height: 520px;
+  padding: 64px 24px;
+  background-color: var(--forest-green-dark);
   color: var(--background-color);
+  isolation: isolate;
 }
 
-.hero picture {
+.hero .hero-image {
   position: absolute;
-  z-index: -1;
   inset: 0;
-  object-fit: cover;
-  box-sizing: border-box;
+  z-index: -1;
+}
+
+.hero .hero-image > div,
+.hero .hero-image picture {
+  display: block;
+  height: 100%;
+}
+
+.hero .hero-image::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgb(20 61 39 / 85%), rgb(20 61 39 / 25%));
 }
 
 .hero img {
+  display: block;
   object-fit: cover;
   width: 100%;
   height: 100%;
 }
 
+.hero .hero-content {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.hero .hero-eyebrow p {
+  margin: 0;
+  font-size: var(--body-font-size-xs);
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #ffc58f;
+}
+
+.hero h1 {
+  max-width: 14ch;
+  margin: 8px 0 0;
+  color: var(--background-color);
+}
+
+.hero .hero-text p {
+  max-width: 55ch;
+  color: var(--background-color);
+}
+
+.hero .hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+  margin-top: 16px;
+}
+
+.hero .hero-actions p.button-wrapper {
+  margin: 0;
+}
+
+.hero a.button.secondary:any-link {
+  border-color: var(--background-color);
+  color: var(--background-color);
+}
+
+.hero a.button.secondary:any-link:hover,
+.hero a.button.secondary:any-link:focus-visible {
+  background-color: var(--background-color);
+  color: var(--forest-green-dark);
+}
+
+.hero.align-center {
+  text-align: center;
+}
+
+.hero.align-center h1,
+.hero.align-center .hero-text p {
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.hero.align-center .hero-actions {
+  justify-content: center;
+}
+
 @media (width >= 900px) {
   .hero {
-    padding: 40px 32px;
+    min-height: 640px;
+    padding: 96px 32px;
+  }
+
+  .hero h1 {
+    max-width: 16ch;
   }
 }

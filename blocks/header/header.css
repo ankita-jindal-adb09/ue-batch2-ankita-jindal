@@ -1,6 +1,7 @@
 /* header and nav layout */
 header .nav-wrapper {
-  background-color: var(--background-color);
+  background-color: var(--cream);
+  border-bottom: 1px solid #e3dccb;
   width: 100%;
   z-index: 2;
   position: fixed;
@@ -72,7 +73,7 @@ header nav .nav-hamburger button {
   border: 0;
   border-radius: 0;
   padding: 0;
-  background-color: var(--background-color);
+  background-color: transparent;
   color: inherit;
   overflow: initial;
   text-overflow: initial;
@@ -146,6 +147,7 @@ header .nav-brand {
   font-size: var(--heading-font-size-s);
   font-weight: 700;
   line-height: 1;
+  color: var(--forest-green);
 }
 
 header nav .nav-brand img {
@@ -269,4 +271,39 @@ header nav .nav-sections ul > li > ul > li {
 /* tools */
 header nav .nav-tools {
   grid-area: tools;
+}
+
+header nav .nav-sections a:any-link {
+  display: inline-block;
+  padding: 8px 0;
+  font-weight: 500;
+  color: var(--text-color);
+}
+
+header nav .nav-sections a:any-link:hover {
+  color: var(--forest-green);
+  text-decoration: underline;
+}
+
+header nav .nav-tools {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+header nav .nav-tools p {
+  margin: 0;
+}
+
+header nav .nav-tools .icon {
+  display: block;
+}
+
+header nav .nav-tools a.button {
+  padding: 0.4em 1em;
+  font-size: var(--body-font-size-s);
+}
+
+header nav .nav-tools a.button:any-link {
+  color: var(--background-color);
 }

@@ -24,22 +24,76 @@
           "component": "reference",
           "valueType": "string",
           "name": "image",
-          "label": "Image",
+          "label": "Background Image",
           "multi": false
         },
         {
           "component": "text",
           "valueType": "string",
           "name": "imageAlt",
-          "label": "Alt",
+          "label": "Background Image Alt",
+          "value": ""
+        },
+        {
+          "component": "text",
+          "valueType": "string",
+          "name": "eyebrow",
+          "label": "Eyebrow",
+          "value": ""
+        },
+        {
+          "component": "text",
+          "valueType": "string",
+          "name": "description",
+          "label": "Description",
           "value": ""
         },
         {
           "component": "richtext",
           "name": "text",
           "value": "",
-          "label": "Text",
+          "label": "Heading and Supporting Copy",
           "valueType": "string"
+        },
+        {
+          "component": "aem-content",
+          "name": "primaryCta",
+          "label": "Primary CTA Link"
+        },
+        {
+          "component": "text",
+          "valueType": "string",
+          "name": "primaryCta_text",
+          "label": "Primary CTA Text",
+          "value": ""
+        },
+        {
+          "component": "aem-content",
+          "name": "secondaryCta",
+          "label": "Secondary CTA Link"
+        },
+        {
+          "component": "text",
+          "valueType": "string",
+          "name": "secondaryCta_text",
+          "label": "Secondary CTA Text",
+          "value": ""
+        },
+        {
+          "component": "select",
+          "name": "classes",
+          "label": "Content Alignment",
+          "value": "",
+          "options": [
+            {
+              "name": "Left",
+              "value": ""
+            },
+            {
+              "name": "Centered",
+              "value": "align-center"
+            }
+          ]
         }
       ]
     }

@@ -3,17 +3,51 @@
   margin: 0;
   padding: 0;
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(257px, 1fr));
+  grid-template-columns: 1fr;
   gap: 24px;
 }
 
 .cards > ul > li {
-  border: 1px solid #dadada;
+  position: relative;
+  overflow: hidden;
+  border: 1px solid #e3dccb;
+  border-radius: 12px;
   background-color: var(--background-color);
+  transition: box-shadow 0.2s ease, transform 0.2s ease;
+}
+
+.cards > ul > li:hover,
+.cards > ul > li:focus-within {
+  box-shadow: 0 8px 24px rgb(20 61 39 / 15%);
+  transform: translateY(-2px);
 }
 
 .cards .cards-card-body {
   margin: 16px;
+}
+
+.cards .cards-card-body h3,
+.cards .cards-card-body h4 {
+  margin: 0 0 4px;
+  font-size: var(--heading-font-size-m);
+  color: var(--forest-green);
+}
+
+.cards .cards-card-body p {
+  margin: 4px 0;
+  font-size: var(--body-font-size-s);
+}
+
+.cards .cards-card-body a:any-link {
+  font-weight: 700;
+  color: var(--warm-orange-dark);
+}
+
+/* stretched link: the whole card is the click target */
+.cards .cards-card-linked a::after {
+  content: '';
+  position: absolute;
+  inset: 0;
 }
 
 .cards .cards-card-image {
@@ -24,4 +58,16 @@
   width: 100%;
   aspect-ratio: 4 / 3;
   object-fit: cover;
+}
+
+@media (width >= 600px) {
+  .cards > ul {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (width >= 900px) {
+  .cards > ul {
+    grid-template-columns: repeat(3, 1fr);
+  }
 }
