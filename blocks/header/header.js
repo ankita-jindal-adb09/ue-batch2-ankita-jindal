@@ -2,7 +2,7 @@ import { getMetadata } from '../../scripts/aem.js';
 import { loadFragment } from '../fragment/fragment.js';
 
 // media query match that indicates mobile/tablet width
-const isDesktop = window.matchMedia('(min-width: 900px)');
+const isDesktop = window.matchMedia('(min-width: 600px)');
 
 function closeOnEscape(e) {
   if (e.code === 'Escape') {
@@ -124,20 +124,83 @@ export default async function decorate(block) {
   nav.id = 'nav';
   while (fragment.firstElementChild) nav.append(fragment.firstElementChild);
 
-  const classes = ['brand', 'sections', 'tools'];
-  classes.forEach((c, i) => {
-    const section = nav.children[i];
-    if (section) section.classList.add(`nav-${c}`);
-  });
+  let navBrand;
+  let navSections;
+  let navTools;
+  const columns = nav.querySelector('.columns');
+  const columnRow = columns?.firstElementChild;
+  const columnContent = columnRow ? [...columnRow.children] : [];
+  const isColumnNav = nav.children.length === 1 && columnContent.length === 2;
 
-  const navBrand = nav.querySelector('.nav-brand');
-  const brandLink = navBrand.querySelector('.button');
-  if (brandLink) {
-    brandLink.className = '';
-    brandLink.closest('.button-container').className = '';
+  if (isColumnNav) {
+    [navBrand, navSections] = columnContent;
+    [navBrand, navSections].forEach((section, index) => {
+      section.classList.add(index === 0 ? 'nav-brand' : 'nav-sections');
+      if (!section.querySelector(':scope > .default-content-wrapper')) {
+        const content = document.createElement('div');
+        content.className = 'default-content-wrapper';
+        content.append(...section.childNodes);
+        section.append(content);
+      }
+    });
+    nav.replaceChildren(navBrand, navSections);
+  } else {
+    ['brand', 'sections', 'tools'].forEach((section, index) => {
+      if (nav.children[index]) nav.children[index].classList.add(`nav-${section}`);
+    });
+    navBrand = nav.querySelector('.nav-brand');
+    navSections = nav.querySelector('.nav-sections');
+    navTools = nav.querySelector('.nav-tools');
   }
 
-  const navSections = nav.querySelector('.nav-sections');
+  const brandLink = navBrand?.querySelector('.button');
+  const brandButtonContainer = brandLink?.closest('.button-container');
+  if (brandLink && brandButtonContainer) {
+    brandLink.className = '';
+    brandButtonContainer.className = '';
+  }
+
+  if (!navTools) {
+    navTools = document.createElement('div');
+    navTools.className = 'nav-tools';
+    nav.append(navTools);
+  }
+
+  const toolsContent = navTools.querySelector('.default-content-wrapper') || navTools;
+  const authoredExploreLink = isColumnNav
+    ? [...navSections.querySelectorAll('a')].find(
+      (link) => link.textContent.trim().toLowerCase() === 'start exploring',
+    )
+    : null;
+  if (authoredExploreLink) {
+    const exploreContent = authoredExploreLink.closest('.button-container')
+      || authoredExploreLink.closest('p')
+      || authoredExploreLink;
+    toolsContent.append(exploreContent);
+    authoredExploreLink.classList.add('nav-explore');
+  } else {
+    const exploreLink = document.createElement('a');
+    exploreLink.className = 'button primary nav-explore';
+    exploreLink.href = '/destinations#find-your-next-adventure';
+    exploreLink.textContent = 'Start exploring';
+    toolsContent.append(exploreLink);
+  }
+
+  const searchParagraph = navSections?.querySelector('.icon-search')?.closest('p');
+  if (searchParagraph) {
+    toolsContent.prepend(searchParagraph);
+
+    const sectionsContent = navSections.querySelector('.default-content-wrapper');
+    if (
+      sectionsContent
+      && !sectionsContent.children.length
+      && !sectionsContent.textContent.trim()
+    ) {
+      navSections.remove();
+      navSections = null;
+    }
+  }
+
   if (navSections) {
     navSections.querySelectorAll(':scope .default-content-wrapper > ul > li').forEach((navSection) => {
       if (navSection.querySelector('ul')) navSection.classList.add('nav-drop');

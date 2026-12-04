@@ -346,3 +346,31 @@ main .section.forest {
 main .section.forest a:any-link:not(.button) {
   color: var(--background-color);
 }
+
+main > .section:has(#regional-editors) {
+  margin: 0;
+  padding: 40px 0;
+  background-color: var(--light-color);
+}
+
+main > .section:has(#regional-editors) p.button-wrapper {
+  display: inline-block;
+  margin: 12px 12px 0 0;
+  vertical-align: middle;
+}
+
+main > .section:has(#regional-editors) p.button-wrapper a.button {
+  border-color: var(--forest-green);
+  color: #fff;
+  background-color: var(--forest-green);
+  box-shadow: 0 4px 12px rgb(31 91 58 / 18%);
+  transition: background-color 160ms ease, border-color 160ms ease, transform 160ms ease;
+}
+
+main > .section:has(#regional-editors) p.button-wrapper a.button:hover,
+main > .section:has(#regional-editors) p.button-wrapper a.button:focus-visible {
+  border-color: var(--forest-green-dark);
+  color: #fff;
+  background-color: var(--forest-green-dark);
+  transform: translateY(-2px);
+}

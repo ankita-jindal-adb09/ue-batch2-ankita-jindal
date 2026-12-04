@@ -11,8 +11,10 @@
   position: relative;
   overflow: hidden;
   border: 1px solid #e3dccb;
+  border-top: 4px solid var(--warm-orange);
   border-radius: 12px;
   background-color: var(--background-color);
+  box-shadow: 0 4px 14px rgb(20 61 39 / 8%);
   transition: box-shadow 0.2s ease, transform 0.2s ease;
 }
 
