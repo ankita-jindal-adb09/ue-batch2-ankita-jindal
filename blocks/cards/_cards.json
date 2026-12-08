@@ -72,7 +72,7 @@
           "component": "text",
           "valueType": "string",
           "name": "linkText",
-          "label": "Link Text",
+          "label": "Link Label",
           "value": ""
         }
       ]
