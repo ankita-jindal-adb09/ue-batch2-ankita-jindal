@@ -12,6 +12,12 @@ export default function decorate(block) {
       if (div.children.length === 1 && div.querySelector('picture')) div.className = 'cards-card-image';
       else div.className = 'cards-card-body';
     });
+    // when an eyebrow cell is present it is the first body cell, before the text cell
+    const bodies = li.querySelectorAll('.cards-card-body');
+    if (bodies.length > 1) {
+      bodies[0].className = 'cards-card-eyebrow';
+      if (!bodies[0].textContent.trim()) bodies[0].remove();
+    }
     // make the whole card clickable through the first link in the body
     const link = li.querySelector('.cards-card-body a');
     if (link) li.classList.add('cards-card-linked');

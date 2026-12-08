@@ -28,6 +28,23 @@
   margin: 16px;
 }
 
+.cards .cards-card-eyebrow {
+  margin: 16px 16px 0;
+}
+
+.cards .cards-card-eyebrow p {
+  margin: 0;
+  font-size: var(--body-font-size-xs);
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--warm-orange-dark);
+}
+
+.cards .cards-card-eyebrow + .cards-card-body {
+  margin-top: 4px;
+}
+
 .cards .cards-card-body h3,
 .cards .cards-card-body h4 {
   margin: 0 0 4px;
