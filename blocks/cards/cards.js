@@ -8,21 +8,19 @@ export default function decorate(block) {
     const li = document.createElement('li');
     moveInstrumentation(row, li);
     while (row.firstElementChild) li.append(row.firstElementChild);
-    [...li.children].forEach((div) => {
-      if (div.children.length === 1 && div.querySelector('picture')) div.className = 'cards-card-image';
-      else div.className = 'cards-card-body';
+    // cell order: image, eyebrow, text, link; any of them may be empty
+    const cells = [...li.children];
+    const [first] = cells;
+    const hasImageCell = first && (first.querySelector('picture') || !first.textContent.trim());
+    const rest = hasImageCell ? cells.slice(1) : cells;
+    if (hasImageCell) first.className = 'cards-card-image';
+    let roles = ['cards-card-body'];
+    if (rest.length === 2) roles = ['cards-card-eyebrow', 'cards-card-body'];
+    if (rest.length > 2) roles = ['cards-card-eyebrow', 'cards-card-body', 'cards-card-link'];
+    rest.forEach((div, i) => {
+      div.className = roles[i] || 'cards-card-body';
+      if (!div.textContent.trim() && !div.querySelector('img')) div.remove();
     });
-    // cell order: image, eyebrow, text, link (eyebrow and link cells are optional)
-    const bodies = [...li.querySelectorAll('.cards-card-body')];
-    if (bodies.length > 2) {
-      const last = bodies[bodies.length - 1];
-      last.className = 'cards-card-link';
-      if (!last.querySelector('a')) last.remove();
-    }
-    if (bodies.length > 1) {
-      bodies[0].className = 'cards-card-eyebrow';
-      if (!bodies[0].textContent.trim()) bodies[0].remove();
-    }
     // make the whole card clickable through the first link in the card
     const link = li.querySelector('.cards-card-body a, .cards-card-link a');
     if (link) li.classList.add('cards-card-linked');
