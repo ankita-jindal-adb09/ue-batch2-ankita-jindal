@@ -60,8 +60,20 @@
           "component": "richtext",
           "name": "text",
           "value": "",
-          "label": "Title, Description and Link",
+          "label": "Title and Description",
           "valueType": "string"
+        },
+        {
+          "component": "aem-content",
+          "name": "link",
+          "label": "Link"
+        },
+        {
+          "component": "text",
+          "valueType": "string",
+          "name": "linkText",
+          "label": "Link Text",
+          "value": ""
         }
       ]
     }

@@ -62,6 +62,20 @@
   color: var(--warm-orange-dark);
 }
 
+.cards .cards-card-link {
+  margin: 0 16px 16px;
+}
+
+.cards .cards-card-link p {
+  margin: 0;
+  font-size: var(--body-font-size-s);
+}
+
+.cards .cards-card-link a:any-link {
+  font-weight: 700;
+  color: var(--warm-orange-dark);
+}
+
 /* stretched link: the whole card is the click target */
 .cards .cards-card-linked a::after {
   content: '';
