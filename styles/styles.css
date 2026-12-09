@@ -23,6 +23,10 @@
   --warm-orange: #c2540a;
   --warm-orange-dark: #9a4108;
   --cream: #f6f0e4;
+  --ocean-blue: #dceef8;
+  --ocean-blue-dark: #0e4a6d;
+  --sunset-rose: #fde7df;
+  --sunset-rose-dark: #7a2f21;
 
   /* fonts */
   --body-font-family: roboto, roboto-fallback, sans-serif;
@@ -58,7 +62,7 @@
   src: local('Arial');
 }
 
-@media (width >= 900px) {
+@media (width >=900px) {
   :root {
     /* body sizes */
     --body-font-size-m: 18px;
@@ -117,12 +121,29 @@ h6 {
   scroll-margin: 40px;
 }
 
-h1 { font-size: var(--heading-font-size-xxl); }
-h2 { font-size: var(--heading-font-size-xl); }
-h3 { font-size: var(--heading-font-size-l); }
-h4 { font-size: var(--heading-font-size-m); }
-h5 { font-size: var(--heading-font-size-s); }
-h6 { font-size: var(--heading-font-size-xs); }
+h1 {
+  font-size: var(--heading-font-size-xxl);
+}
+
+h2 {
+  font-size: var(--heading-font-size-xl);
+}
+
+h3 {
+  font-size: var(--heading-font-size-l);
+}
+
+h4 {
+  font-size: var(--heading-font-size-m);
+}
+
+h5 {
+  font-size: var(--heading-font-size-s);
+}
+
+h6 {
+  font-size: var(--heading-font-size-xs);
+}
 
 p,
 dl,
@@ -147,7 +168,7 @@ pre {
   white-space: pre;
 }
 
-main > div {
+main>div {
   margin: 40px 16px;
 }
 
@@ -307,22 +328,22 @@ main img {
 }
 
 /* sections */
-main > .section {
+main>.section {
   margin: 40px 0;
 }
 
-main > .section > div {
+main>.section>div {
   max-width: 1200px;
   margin: auto;
   padding: 0 24px;
 }
 
-main > .section:first-of-type {
+main>.section:first-of-type {
   margin-top: 0;
 }
 
-@media (width >= 900px) {
-  main > .section > div {
+@media (width >=900px) {
+  main>.section>div {
     padding: 0 32px;
   }
 }
@@ -347,19 +368,42 @@ main .section.forest a:any-link:not(.button) {
   color: var(--background-color);
 }
 
-main > .section:has(#regional-editors) {
+main .section.ocean {
+  background-color: var(--ocean-blue);
+  color: var(--ocean-blue-dark);
   margin: 0;
   padding: 40px 0;
-  background-color: var(--light-color);
 }
 
-main > .section:has(#regional-editors) p.button-wrapper {
+main .section.ocean a:any-link:not(.button) {
+  color: var(--ocean-blue-dark);
+}
+
+main .section.sunset {
+  background-color: var(--sunset-rose);
+  color: var(--sunset-rose-dark);
+  margin: 0;
+  padding: 40px 0;
+}
+
+main .section.sunset a:any-link:not(.button) {
+  color: var(--sunset-rose-dark);
+}
+
+main>.section:has(#regional-editors) {
+  margin: 0;
+  padding: 40px 0;
+
+  /* background-color: var(--light-color); */
+}
+
+main>.section:has(#regional-editors) p.button-wrapper {
   display: inline-block;
   margin: 12px 12px 0 0;
   vertical-align: middle;
 }
 
-main > .section:has(#regional-editors) p.button-wrapper a.button {
+main>.section:has(#regional-editors) p.button-wrapper a.button {
   border-color: var(--forest-green);
   color: #fff;
   background-color: var(--forest-green);
@@ -367,8 +411,8 @@ main > .section:has(#regional-editors) p.button-wrapper a.button {
   transition: background-color 160ms ease, border-color 160ms ease, transform 160ms ease;
 }
 
-main > .section:has(#regional-editors) p.button-wrapper a.button:hover,
-main > .section:has(#regional-editors) p.button-wrapper a.button:focus-visible {
+main>.section:has(#regional-editors) p.button-wrapper a.button:hover,
+main>.section:has(#regional-editors) p.button-wrapper a.button:focus-visible {
   border-color: var(--forest-green-dark);
   color: #fff;
   background-color: var(--forest-green-dark);

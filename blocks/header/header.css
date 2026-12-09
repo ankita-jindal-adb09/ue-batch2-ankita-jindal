@@ -175,7 +175,9 @@ header .nav-brand {
 }
 
 header nav .nav-brand img {
+  display: block;
   width: 128px;
+  max-width: 100%;
   height: auto;
 }
 
@@ -474,7 +476,7 @@ header nav .nav-tools a.nav-explore:focus-visible {
   }
 
   header nav .nav-brand img {
-    width: 88px;
+    width: clamp(68px, 24vw, 88px);
   }
 
   header nav .nav-tools {
@@ -500,7 +502,7 @@ header nav .nav-tools a.nav-explore:focus-visible {
   }
 
   header nav .nav-brand img {
-    width: 72px;
+    width: clamp(72px, 11vw, 96px);
   }
 
   header nav .nav-brand h2 {

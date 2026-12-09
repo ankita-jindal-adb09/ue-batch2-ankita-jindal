@@ -27,7 +27,14 @@ export default function decorate(block) {
     ul.append(li);
   });
   ul.querySelectorAll('picture > img').forEach((img) => {
-    const optimizedPic = createOptimizedPicture(img.src, img.alt, false, [{ width: '750' }]);
+    let optimizedPic;
+    try {
+      const { pathname } = new URL(img.currentSrc || img.src, window.location.href);
+      if (pathname.toLowerCase().endsWith('.svg')) return;
+      optimizedPic = createOptimizedPicture(img.src, img.alt, false, [{ width: '400' }]);
+    } catch {
+      optimizedPic = createOptimizedPicture(img.src, img.alt, false, [{ width: '400' }]);
+    }
     moveInstrumentation(img, optimizedPic.querySelector('img'));
     img.closest('picture').replaceWith(optimizedPic);
   });

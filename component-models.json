@@ -136,6 +136,26 @@
           {
             "name": "Highlight",
             "value": "highlight"
+          },
+          {
+            "name": "Light",
+            "value": "light"
+          },
+          {
+            "name": "Cream",
+            "value": "cream"
+          },
+          {
+            "name": "Forest",
+            "value": "forest"
+          },
+          {
+            "name": "Ocean",
+            "value": "ocean"
+          },
+          {
+            "name": "Sunset",
+            "value": "sunset"
           }
         ]
       }

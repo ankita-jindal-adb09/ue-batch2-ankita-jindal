@@ -160,6 +160,19 @@ export default async function decorate(block) {
     brandButtonContainer.className = '';
   }
 
+  const logoImage = navBrand?.querySelector('img');
+  if (logoImage) {
+    const logoLink = logoImage.closest('a');
+    if (logoLink) {
+      logoLink.href = '/destinations';
+    } else {
+      const link = document.createElement('a');
+      link.href = '/destinations';
+      logoImage.replaceWith(link);
+      link.append(logoImage);
+    }
+  }
+
   if (!navTools) {
     navTools = document.createElement('div');
     navTools.className = 'nav-tools';
