@@ -213,6 +213,25 @@
         "name": "rows",
         "value": "",
         "label": "Rows"
+      },
+      {
+        "component": "multiselect",
+        "name": "classes",
+        "label": "Image Alignment",
+        "options": [
+          {
+            "name": "Image left",
+            "value": "image-left"
+          },
+          {
+            "name": "Image center",
+            "value": "image-center"
+          },
+          {
+            "name": "Image right",
+            "value": "image-right"
+          }
+        ]
       }
     ]
   },

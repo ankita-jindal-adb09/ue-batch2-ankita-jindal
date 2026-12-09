@@ -13,7 +13,8 @@
 :root {
   /* colors */
   --background-color: #fff;
-  --light-color: #f6f0e4;
+  --light-color: #eef6ff;
+  --highlight-color: #fff3d6;
   --dark-color: #4a4a42;
   --text-color: #1c2620;
   --link-color: #1f5b3a;
@@ -22,7 +23,7 @@
   --forest-green-dark: #143d27;
   --warm-orange: #c2540a;
   --warm-orange-dark: #9a4108;
-  --cream: #f6f0e4;
+  --cream: #f7efe0;
   --ocean-blue: #dceef8;
   --ocean-blue-dark: #0e4a6d;
   --sunset-rose: #fde7df;
@@ -349,10 +350,20 @@ main>.section:first-of-type {
 }
 
 /* section metadata */
-main .section.light,
-main .section.highlight,
-main .section.cream {
+main .section.light {
   background-color: var(--light-color);
+  margin: 0;
+  padding: 40px 0;
+}
+
+main .section.highlight {
+  background-color: var(--highlight-color);
+  margin: 0;
+  padding: 40px 0;
+}
+
+main .section.cream {
+  background-color: var(--cream);
   margin: 0;
   padding: 40px 0;
 }
@@ -393,8 +404,6 @@ main .section.sunset a:any-link:not(.button) {
 main>.section:has(#regional-editors) {
   margin: 0;
   padding: 40px 0;
-
-  /* background-color: var(--light-color); */
 }
 
 main>.section:has(#regional-editors) p.button-wrapper {

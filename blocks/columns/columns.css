@@ -40,7 +40,21 @@
     order: unset;
   }
 
+  .columns.image-left > div {
+    flex-direction: row;
+  }
+
   .columns.image-right > div {
     flex-direction: row-reverse;
+  }
+
+  .columns.image-center > div {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .columns.image-center > div > .columns-img-col {
+    max-width: 560px;
+    width: 100%;
   }
 }

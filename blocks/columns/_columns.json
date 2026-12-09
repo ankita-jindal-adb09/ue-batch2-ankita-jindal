@@ -35,14 +35,17 @@
           "label": "Rows"
         },
         {
-          "component": "select",
+          "component": "multiselect",
           "name": "classes",
-          "label": "Image Position",
-          "value": "",
+          "label": "Image Alignment",
           "options": [
             {
               "name": "Image left",
-              "value": ""
+              "value": "image-left"
+            },
+            {
+              "name": "Image center",
+              "value": "image-center"
             },
             {
               "name": "Image right",
